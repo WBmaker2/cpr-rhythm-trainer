@@ -1,0 +1,10 @@
+{
+  "name": "cpr-rhythm-trainer",
+  "version": "1.0.0",
+  "description": "A classroom CPR rhythm trainer for practicing 100-120 compressions per minute.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test src/*.test.js",
+    "serve": "python3 -m http.server 4173 --bind 127.0.0.1"
+  }
+}

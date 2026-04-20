@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>생존 쿵쾅쾅! CPR 리듬 트레이너</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="src/app.js"></script>
+  </head>
+  <body data-status="ready">
+    <a class="skip-link" href="#trainer">트레이너로 이동</a>
+
+    <main class="trainer-shell" id="trainer">
+      <section class="trainer-stage" aria-labelledby="app-title">
+        <div class="title-block">
+          <p class="subject-label">5-6학년 체육 안전</p>
+          <h1 id="app-title">생존 쿵쾅쾅!</h1>
+          <p class="subtitle">CPR 리듬 트레이너</p>
+        </div>
+
+        <div class="status-strip" aria-label="현재 연습 상태">
+          <div>
+            <span class="metric-label">압박</span>
+            <strong id="count">0</strong>
+          </div>
+          <div>
+            <span class="metric-label">속도</span>
+            <strong><span id="bpm">--</span><small>BPM</small></strong>
+          </div>
+          <div>
+            <span class="metric-label">목표</span>
+            <strong>100-120</strong>
+          </div>
+        </div>
+
+        <button class="heart-button" id="heartButton" type="button" aria-label="심장 압박 0회" aria-describedby="feedback">
+          <span class="heart-shape" aria-hidden="true"></span>
+          <span class="heart-count" id="heartCount">0</span>
+        </button>
+
+        <p class="feedback" id="feedback" aria-live="polite">준비됐어요!</p>
+
+        <div class="controls">
+          <button class="reset-button" id="resetButton" type="button">다시 시작</button>
+        </div>
+
+        <p class="safety-note">리듬 감각 연습용입니다. 실제 응급 처치는 교사와 전문 교육 지침을 따르세요.</p>
+      </section>
+    </main>
+  </body>
+</html>
