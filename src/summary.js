@@ -30,6 +30,17 @@ export function createSummaryFields(summary) {
   };
 }
 
+export function createSummaryUrl(baseUrl, summary) {
+  const summaryFields = createSummaryFields(summary);
+  const url = new URL("summary.html", baseUrl);
+
+  for (const [key, value] of Object.entries(summaryFields)) {
+    url.searchParams.set(key, value);
+  }
+
+  return url.toString();
+}
+
 export function readSummaryFields(searchParams) {
   return {
     duration: searchParams.get("duration") || "0초",

@@ -297,10 +297,6 @@ h1 {
   gap: 0.75rem;
 }
 
-.summary-form {
-  margin: 0;
-}
-
 .reset-button,
 .end-button {
   min-height: 2.55rem;
