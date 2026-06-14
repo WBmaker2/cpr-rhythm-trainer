@@ -72,6 +72,21 @@ test("uses recent intervals so feedback can recover", () => {
   assert.equal(result.bpm, 110);
 });
 
+test("keeps the visible count growing after the bpm sample window rolls", () => {
+  const analyzer = new RhythmAnalyzer({ sampleSize: 3 });
+
+  analyzer.recordCompression(0);
+  analyzer.recordCompression(500);
+  analyzer.recordCompression(1000);
+  analyzer.recordCompression(1500);
+  analyzer.recordCompression(2000);
+  const result = analyzer.recordCompression(2500);
+
+  assert.equal(result.count, 6);
+  assert.equal(result.bpm, 120);
+  assert.equal(analyzer.timestamps.length, 4);
+});
+
 test("reset clears count, bpm, status, and timing data", () => {
   const analyzer = new RhythmAnalyzer();
 

@@ -9,6 +9,7 @@ export class RhythmAnalyzer {
     this.minTargetBpm = minTargetBpm;
     this.maxTargetBpm = maxTargetBpm;
     this.minIntervalMs = minIntervalMs;
+    this.count = 0;
     this.timestamps = [];
   }
 
@@ -19,6 +20,7 @@ export class RhythmAnalyzer {
     }
 
     this.timestamps.push(timestamp);
+    this.count += 1;
 
     const maxTimestamps = this.sampleSize + 1;
     if (this.timestamps.length > maxTimestamps) {
@@ -29,6 +31,7 @@ export class RhythmAnalyzer {
   }
 
   reset() {
+    this.count = 0;
     this.timestamps = [];
     return this.getState();
   }
@@ -38,7 +41,7 @@ export class RhythmAnalyzer {
     const status = this.classify(bpm);
 
     return {
-      count: this.timestamps.length,
+      count: this.count,
       bpm,
       status,
       message: messageForStatus(status)
