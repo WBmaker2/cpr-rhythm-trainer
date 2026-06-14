@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CPR 연습 결과</title>
+    <link rel="stylesheet" href="summary.css">
+    <script type="module" src="src/summary-page.js"></script>
+  </head>
+  <body>
+    <main class="summary-shell">
+      <section class="summary-card" aria-labelledby="summaryTitle">
+        <div class="summary-heading">
+          <h1 id="summaryTitle">연습 결과</h1>
+          <p class="summary-subtitle">생존 쿵쾅쾅! CPR 리듬 트레이너</p>
+        </div>
+
+        <div class="summary-metrics" aria-label="연습 결과 요약">
+          <article class="summary-metric">
+            <span class="summary-label">연습한 시간</span>
+            <strong class="summary-value" id="summaryDurationValue">0초</strong>
+          </article>
+          <article class="summary-metric">
+            <span class="summary-label">압박 횟수</span>
+            <strong class="summary-value" id="summaryCountValue">0회</strong>
+          </article>
+          <article class="summary-metric">
+            <span class="summary-label">속도 평균</span>
+            <strong class="summary-value" id="summaryAverageBpmValue">측정 전</strong>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

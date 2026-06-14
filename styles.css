@@ -186,7 +186,8 @@ h1 {
 }
 
 .heart-button:focus-visible,
-.reset-button:focus-visible {
+.reset-button:focus-visible,
+.end-button:focus-visible {
   outline: 0.3rem solid var(--status-deep);
   outline-offset: 0.35rem;
 }
@@ -292,22 +293,42 @@ h1 {
 .controls {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
-.reset-button {
+.summary-form {
+  margin: 0;
+}
+
+.reset-button,
+.end-button {
   min-height: 2.55rem;
   border: 1px solid var(--line);
   border-radius: 0.45rem;
-  background: rgba(255, 255, 255, 0.78);
-  color: var(--ink);
   padding: 0.7rem 1.05rem;
   font-weight: 850;
   cursor: pointer;
   box-shadow: 0 0.7rem 1.4rem rgba(20, 20, 20, 0.08);
 }
 
+.reset-button {
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--ink);
+}
+
 .reset-button:hover {
   border-color: var(--status);
+}
+
+.end-button {
+  border-color: transparent;
+  background: var(--status-deep);
+  color: white;
+}
+
+.end-button:hover {
+  background: var(--status);
 }
 
 .safety-note {

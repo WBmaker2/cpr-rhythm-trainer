@@ -87,15 +87,47 @@ test("keeps the visible count growing after the bpm sample window rolls", () => 
   assert.equal(analyzer.timestamps.length, 4);
 });
 
+test("returns session summary with elapsed time and overall average bpm", () => {
+  const analyzer = new RhythmAnalyzer({ sampleSize: 2 });
+
+  analyzer.recordCompression(1000);
+  analyzer.recordCompression(1500);
+  analyzer.recordCompression(2000);
+  analyzer.recordCompression(2500);
+  const summary = analyzer.getSessionSummary(3600);
+
+  assert.deepEqual(summary, {
+    count: 4,
+    elapsedMs: 2600,
+    averageBpm: 120
+  });
+});
+
+test("session summary stays empty before any compressions", () => {
+  const analyzer = new RhythmAnalyzer();
+
+  assert.deepEqual(analyzer.getSessionSummary(5000), {
+    count: 0,
+    elapsedMs: 0,
+    averageBpm: null
+  });
+});
+
 test("reset clears count, bpm, status, and timing data", () => {
   const analyzer = new RhythmAnalyzer();
 
   analyzer.recordCompression(0);
   analyzer.recordCompression(545);
   const result = analyzer.reset();
+  const summary = analyzer.getSessionSummary(1500);
 
   assert.equal(result.count, 0);
   assert.equal(result.status, "ready");
   assert.equal(result.bpm, null);
   assert.equal(result.message, "준비됐어요!");
+  assert.deepEqual(summary, {
+    count: 0,
+    elapsedMs: 0,
+    averageBpm: null
+  });
 });

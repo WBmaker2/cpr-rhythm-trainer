@@ -10,6 +10,9 @@ export class RhythmAnalyzer {
     this.maxTargetBpm = maxTargetBpm;
     this.minIntervalMs = minIntervalMs;
     this.count = 0;
+    this.startedAt = null;
+    this.totalIntervalMs = 0;
+    this.totalIntervals = 0;
     this.timestamps = [];
   }
 
@@ -17,6 +20,15 @@ export class RhythmAnalyzer {
     const previousTimestamp = this.timestamps.at(-1);
     if (previousTimestamp !== undefined && timestamp - previousTimestamp < this.minIntervalMs) {
       return this.getState();
+    }
+
+    if (this.count === 0) {
+      this.startedAt = timestamp;
+    }
+
+    if (previousTimestamp !== undefined) {
+      this.totalIntervalMs += timestamp - previousTimestamp;
+      this.totalIntervals += 1;
     }
 
     this.timestamps.push(timestamp);
@@ -32,8 +44,19 @@ export class RhythmAnalyzer {
 
   reset() {
     this.count = 0;
+    this.startedAt = null;
+    this.totalIntervalMs = 0;
+    this.totalIntervals = 0;
     this.timestamps = [];
     return this.getState();
+  }
+
+  getSessionSummary(timestamp = Date.now()) {
+    return {
+      count: this.count,
+      elapsedMs: this.startedAt === null ? 0 : Math.max(timestamp - this.startedAt, 0),
+      averageBpm: this.calculateAverageBpm()
+    };
   }
 
   getState() {
@@ -64,6 +87,14 @@ export class RhythmAnalyzer {
     }
 
     return Math.round(60000 / averageInterval);
+  }
+
+  calculateAverageBpm() {
+    if (this.totalIntervals === 0 || this.totalIntervalMs <= 0) {
+      return null;
+    }
+
+    return Math.round(60000 / (this.totalIntervalMs / this.totalIntervals));
   }
 
   classify(bpm) {
